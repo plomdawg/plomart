@@ -36,10 +36,12 @@
           src="{{ url_for('random_character') }}"
         />
         <br />
+        {% if count is not none %}
         <div class="container padded cyan center">
           <strong id="count">{{ count }}</strong>
           faces have been randomly generated
         </div>
+        {% endif %}
         <br /><br /><br />
         <button
           class="btn large green rounded"
@@ -60,10 +62,12 @@
             const date = new Date();
             document.getElementById("image").src = link + "?" + date.getTime();
 
-            // increase the counter
+            // increase the counter (box is absent when redis is down)
             const counter = document.getElementById("count");
-            const count = parseInt(counter.innerHTML) + 1;
-            counter.innerHTML = count;
+            if (counter) {
+              const count = parseInt(counter.innerHTML) + 1;
+              counter.innerHTML = count;
+            }
           }
           function imageLoaded() {
             // Re-enable the button
